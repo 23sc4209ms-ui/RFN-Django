@@ -1,0 +1,23 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete Teacher | Student Information System{% endblock %}
+
+{% block content %}
+<div class="confirmation-layout">
+    <div class="confirmation-card">
+        <span class="confirmation-icon" aria-hidden="true">!</span>
+        <span class="eyebrow">Faculty profile</span>
+        <h1>Delete this teacher?</h1>
+        <p>
+            This will permanently remove
+            <span class="id-chip">{{ teacher.teacher_id }}</span>
+            <strong>{{ teacher.name }}</strong> from the directory.
+        </p>
+        <form method="post" class="confirmation-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, delete teacher</button>
+            <a href="{% url 'teacher_list' %}" class="btn btn-outline-secondary">Keep record</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

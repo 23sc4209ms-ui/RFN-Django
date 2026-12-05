@@ -1,0 +1,27 @@
+{% extends 'students/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} | Student Information System{% endblock %}
+
+{% block content %}
+<div class="form-layout">
+    <section class="form-intro">
+        <span class="eyebrow">Faculty profile</span>
+        <h1>{{ title }}</h1>
+        <p class="page-description">Enter the teacher details below. The teacher ID is generated automatically.</p>
+    </section>
+
+    <div class="form-card">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-grid">
+                {{ form|crispy }}
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+                <a href="{% url 'teacher_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

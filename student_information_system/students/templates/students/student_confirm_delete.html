@@ -1,0 +1,23 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete Student | Student Information System{% endblock %}
+
+{% block content %}
+<div class="confirmation-layout">
+    <div class="confirmation-card">
+        <span class="confirmation-icon" aria-hidden="true">!</span>
+        <span class="eyebrow">Student record</span>
+        <h1>Delete this student?</h1>
+        <p>
+            This will permanently remove
+            <span class="id-chip">{{ student.student_id }}</span>
+            <strong>{{ student.name }}</strong> from the directory.
+        </p>
+        <form method="post" class="confirmation-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, delete student</button>
+            <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">Keep record</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Teachers | Student Information System{% endblock %}
+
+{% block content %}
+<div class="directory-page">
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">Faculty directory</span>
+            <h1>Teacher records</h1>
+            <p class="page-description">Keep staff contact and department details in one place.</p>
+        </div>
+        <a href="{% url 'teacher_create' %}" class="btn btn-primary">
+            <span aria-hidden="true">+</span> Add teacher
+        </a>
+    </section>
+
+    <section class="summary-grid" aria-label="Teacher record summary">
+        <div class="summary-card">
+            <span class="summary-label">Teachers listed</span>
+            <strong class="summary-value">{{ page_obj.paginator.count }}</strong>
+            <span class="summary-note">Faculty records in the directory</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-label">Directory</span>
+            <strong class="summary-value">Faculty</strong>
+            <span class="summary-note">Manage teachers and their departments</span>
+        </div>
+    </section>
+
+    <section class="table-panel">
+        <div class="table-panel-heading">
+            <strong>Teacher directory</strong>
+            <span>Up to 10 records per page</span>
+        </div>
+        <div class="table-responsive">
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th>Teacher ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject / Department</th>
+                        <th>Contact number</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teacher in teachers %}
+                        <tr>
+                            <td><span class="id-chip">{{ teacher.teacher_id }}</span></td>
+                            <td class="record-name">{{ teacher.name }}</td>
+                            <td>{{ teacher.email }}</td>
+                            <td>{{ teacher.subject_department }}</td>
+                            <td>{{ teacher.contact_number }}</td>
+                            <td>
+                                <div class="record-actions">
+                                    <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                                    <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <span class="empty-icon" aria-hidden="true">?</span>
+                                <strong>No teachers found</strong><br>
+                                Add a teacher to start building the faculty directory.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination-bar" aria-label="Teacher list pages">
+            {% if page_obj.has_previous %}
+                <a class="btn btn-outline-primary" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="btn btn-outline-primary" href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}
