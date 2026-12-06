@@ -10,7 +10,7 @@ services:
     runtime: python
     plan: free
     buildCommand: "./build.sh"
-    startCommand: "cd student_information_system && gunicorn student_information_system.wsgi:application"
+    startCommand: "cd student_information_system && python manage.py collectstatic --noinput && gunicorn student_information_system.wsgi:application"
     envVars:
       - key: DATABASE_URL
         fromDatabase:
